@@ -1,0 +1,10 @@
+<!doctype html>
+<html>
+  <body>
+    <script>
+      // Página usada por keycloak-js para verificar en un iframe oculto
+      // si ya existe sesión SSO en Keycloak, sin redirigir al usuario.
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>

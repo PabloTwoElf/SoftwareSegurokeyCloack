@@ -1,0 +1,64 @@
+# Reglas Semgrep locales — Sprint 3: análisis de código estático
+# Ejecutar:  semgrep scan --config analisis-estatico/reglas-seguridad.yml . --metrics=off
+# (con red disponible, complementar con el ruleset oficial:  semgrep scan --config p/owasp-top-ten .)
+rules:
+  - id: secreto-hardcodeado
+    message: Posible secreto o contraseña hardcodeada. Mover a variable de entorno o a Vault.
+    severity: ERROR
+    languages: [javascript]
+    patterns:
+      - pattern-either:
+          - pattern: const $X = "$VAL"
+          - pattern: let $X = "$VAL"
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(password|secret|api_?key|private_?key).*
+      - metavariable-regex:
+          metavariable: $VAL
+          regex: ^(?!.*(process\.env|localhost|example)).{8,}$
+
+  - id: eval-prohibido
+    message: eval() ejecuta código arbitrario (inyección). Prohibido en este proyecto.
+    severity: ERROR
+    languages: [javascript]
+    pattern: eval(...)
+
+  - id: endpoint-sin-validar-jwt
+    message: Endpoint Express sin middleware validarJwt. Toda ruta /api debe exigir token.
+    severity: WARNING
+    languages: [javascript]
+    patterns:
+      - pattern-either:
+          - pattern: app.get("$RUTA", ($REQ, $RES) => { ... })
+          - pattern: app.post("$RUTA", ($REQ, $RES) => { ... })
+      - metavariable-regex:
+          metavariable: $RUTA
+          regex: ^/api/.*
+
+  - id: cors-abierto
+    message: CORS sin origin explícito permite cualquier dominio. Restringir al frontend.
+    severity: ERROR
+    languages: [javascript]
+    patterns:
+      - pattern: cors()
+
+  - id: token-vault-hardcodeado-sin-env
+    message: Token de Vault sin fallback de entorno. En producción debe venir de AppRole/entorno.
+    severity: WARNING
+    languages: [javascript]
+    patterns:
+      - pattern: |
+          $X = "root"
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*vault.*token.*
+
+  - id: http-en-produccion
+    message: URL http:// hardcodeada. Aceptable solo en desarrollo local; producción exige HTTPS.
+    severity: INFO
+    languages: [javascript]
+    patterns:
+      - pattern: '"http://$URL"'
+      - metavariable-regex:
+          metavariable: $URL
+          regex: ^(?!localhost|127\.0\.0\.1).*

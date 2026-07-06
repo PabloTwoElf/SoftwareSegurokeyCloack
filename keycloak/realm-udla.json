@@ -1,0 +1,100 @@
+{
+  "realm": "udla",
+  "enabled": true,
+  "displayName": "UDLA - Software Seguro",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "sslRequired": "external",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "otpPolicyLookAheadWindow": 1,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "administrador",
+        "description": "Acceso total: ve todas las asistencias y puede enviar reportes cifrados"
+      },
+      {
+        "name": "docente",
+        "description": "Acceso limitado: registra y ve solo sus propias asistencias"
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-udla",
+    "description": "Roles por defecto de udla",
+    "composite": true,
+    "composites": {
+      "realm": ["docente"]
+    }
+  },
+  "users": [
+    {
+      "username": "admin.udla",
+      "enabled": true,
+      "email": "admin.udla@udla.edu.ec",
+      "firstName": "Antonio",
+      "lastName": "Administrador",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "Admin123.", "temporary": false }
+      ],
+      "requiredActions": ["CONFIGURE_TOTP"],
+      "realmRoles": ["administrador", "docente"]
+    },
+    {
+      "username": "docente.udla",
+      "enabled": true,
+      "email": "docente.udla@udla.edu.ec",
+      "firstName": "Diana",
+      "lastName": "Docente",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "Docente123.", "temporary": false }
+      ],
+      "requiredActions": ["CONFIGURE_TOTP"],
+      "realmRoles": ["docente"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "sistema-a-web",
+      "name": "Sistema A - Asistencia (SPA)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:5173",
+      "baseUrl": "http://localhost:5173",
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    },
+    {
+      "clientId": "sistema-b-web",
+      "name": "Sistema B - Reportes (SPA)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "http://localhost:5174",
+      "baseUrl": "http://localhost:5174",
+      "redirectUris": ["http://localhost:5174/*"],
+      "webOrigins": ["http://localhost:5174"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5174/*"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Usuarios preexistentes federados hacia Keycloak (modo solo lectura)
+dn: ou=usuarios,dc=plataforma,dc=local
+objectClass: organizationalUnit
+ou: usuarios
+
+dn: uid=empleado1,ou=usuarios,dc=plataforma,dc=local
+objectClass: inetOrgPerson
+uid: empleado1
+cn: Empleado Uno
+sn: Uno
+givenName: Empleado
+mail: empleado1@plataforma.local
+userPassword: Empleado123.
+
+dn: uid=empleado2,ou=usuarios,dc=plataforma,dc=local
+objectClass: inetOrgPerson
+uid: empleado2
+cn: Empleado Dos
+sn: Dos
+givenName: Empleado
+mail: empleado2@plataforma.local
+userPassword: Empleado123.

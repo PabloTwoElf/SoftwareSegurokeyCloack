@@ -1,0 +1,19 @@
+{
+  "name": "monitor-actividad-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema A - Monitor de Actividad. Encripta los requests vía Vault Transit antes de enviarlos a Sistema B.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-jwt": "^8.5.1",
+    "jwks-rsa": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
